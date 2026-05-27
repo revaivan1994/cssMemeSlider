@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: bisque;
+    font-family: Arial, sans-serif;
+    padding: 1rem;
+}
+
+h1 {
+    color: beige;
+    text-align: center;
+    margin-bottom: 0.7rem;
+    font-size: 1.5rem;
+}
+
+.slider {
+    width: min(80%, 35rem);
+    padding: 0.8rem;
+    background-color: slategray;
+    border-radius: 0.5rem;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+.slider__viewport,
+.slider__caption-viewport {
+    overflow: hidden;
+}
+
+.slider__track,
+.slider__caption-track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.slide__wrap,
+.caption {
+    flex: 0 0 100%;
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: clamp(12rem, 45vw, 24rem);
+    max-height: 45vh;
+    object-fit: contain;
+    border-radius: 0.3rem;
+}
+
+.slider__wrapp {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+.slider__caption-viewport {
+    flex: 1;
+    order: 1;
+}
+
+.caption {
+    color: beige;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.slider__controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    order: 2;
+    margin-left: auto;
+}
+
+.slider__controls label {
+    padding: 0.25rem;
+    cursor: pointer;
+}
+
+.slider__controls .dot {
+    display: block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background-color: beige;
+    border: 0.05rem solid beige;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.slider__controls label:hover .dot {
+    background-color: orange;
+    border-color: orange;
+}
+
+.slider__controls label:active .dot {
+    transform: scale(0.8);
+}
+
+#slide_1:checked ~ .slider__wrapp label[for="slide_1"] .dot,
+#slide_2:checked ~ .slider__wrapp label[for="slide_2"] .dot,
+#slide_3:checked ~ .slider__wrapp label[for="slide_3"] .dot,
+#slide_4:checked ~ .slider__wrapp label[for="slide_4"] .dot,
+#slide_5:checked ~ .slider__wrapp label[for="slide_5"] .dot,
+#slide_6:checked ~ .slider__wrapp label[for="slide_6"] .dot,
+#slide_7:checked ~ .slider__wrapp label[for="slide_7"] .dot {
+    background-color: transparent;
+}
+
+#slide_1:checked ~ .slider__viewport .slider__track,
+#slide_1:checked ~ .slider__wrapp .slider__caption-track {
+    transform: translateX(0%);
+}
+
+#slide_2:checked ~ .slider__viewport .slider__track,
+#slide_2:checked ~ .slider__wrapp .slider__caption-track {
+    transform: translateX(-100%);
+}
+
+#slide_3:checked ~ .slider__viewport .slider__track,
+#slide_3:checked ~ .slider__wrapp .slider__caption-track {
+    transform: translateX(-200%);
+}
+
+#slide_4:checked ~ .slider__viewport .slider__track,
+#slide_4:checked ~ .slider__wrapp .slider__caption-track {
+    transform: translateX(-300%);
+}
+
+#slide_5:checked ~ .slider__viewport .slider__track,
+#slide_5:checked ~ .slider__wrapp .slider__caption-track {
+    transform: translateX(-400%);
+}
+
+#slide_6:checked ~ .slider__viewport .slider__track,
+#slide_6:checked ~ .slider__wrapp .slider__caption-track {
+    transform: translateX(-500%);
+}
+
+#slide_7:checked ~ .slider__viewport .slider__track,
+#slide_7:checked ~ .slider__wrapp .slider__caption-track {
+    transform: translateX(-600%);
+}
+
+@media (max-width: 40rem) {
+    .slider {
+        width: min(100%, 28rem);
+        padding: 0.6rem;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    img {
+        height: clamp(9rem, 55vw, 16rem);
+        max-height: 42vh;
+    }
+
+    .slider__wrapp {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+    }
+
+    .slider__caption-viewport {
+        width: 100%;
+        order: 2;
+    }
+
+    .caption {
+        text-align: center;
+    }
+
+    .slider__controls {
+        order: 1;
+        margin-left: 0;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 25rem) {
+    img {
+        height: clamp(8rem, 58vw, 12rem);
+        max-height: 38vh;
+    }
+
+    .slider__controls {
+        gap: 0.25rem;
+    }
+}
+
+@media (max-height: 35rem) {
+    body {
+        align-items: flex-start;
+    }
+
+    img {
+        height: 45vh;
+        max-height: 16rem;
+    }
+}
